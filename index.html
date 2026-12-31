@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>낱말 징검다리</title>
+<meta name="description" content="자모를 하나씩만 바꿔 한 낱말에서 다른 낱말로 건너갑니다. 과거에서 미래까지 열한 걸음, 내일에서 지금까지는 스물일곱 걸음입니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://iamtalker.github.io/word-stepping-stones/">
+<meta property="og:title" content="낱말 징검다리">
+<meta property="og:description" content="자모를 하나씩만 바꿔 건너갑니다. 과거에서 미래까지 열한 걸음">
+<link rel="canonical" href="https://iamtalker.github.io/word-stepping-stones/">
+<style>
+:root{color-scheme:light dark;--bg:#e8f0f0;--ink:#16292c;--soft:#4c6467;--line:#b9cccd;--stone:#fff;--go:#0b6b62}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1e21;--ink:#e6f0f0;--soft:#9db4b6;--line:#33494c;--stone:#1c3033;--go:#6fd3c4}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,"Malgun Gothic",sans-serif;word-break:keep-all}
+main{max-width:660px;margin:auto;padding:30px 18px 60px}h1{font-size:1.8rem;line-height:1.3;margin:0}h2{font-size:1.2rem;margin:42px 0 8px}a{color:var(--go)}
+.soft{color:var(--soft);font-size:.92rem}
+.goal{display:flex;align-items:baseline;gap:12px;margin:26px 0 2px;font-weight:700;font-size:clamp(1.7rem,8vw,2.4rem);line-height:1.2}.goal span{color:var(--soft);font-weight:400;font-size:1.3rem}
+#walk{list-style:none;padding:0;margin:14px 0;display:flex;flex-wrap:wrap;gap:8px}#walk li{background:var(--stone);border:1px solid var(--line);border-radius:22px;padding:5px 14px;line-height:1.35;text-align:center;font-weight:700}
+#walk small{display:block;font-weight:400;font-size:.76rem;color:var(--soft)}#walk li:last-child{border:2px solid var(--go)}
+#near{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}button{font:inherit;color:inherit;background:transparent;border:1px solid var(--soft);border-radius:8px;padding:7px 14px;cursor:pointer}#near button{background:var(--stone);border-color:var(--line)}button:hover:enabled{border-color:var(--go)}button:disabled{opacity:.45;cursor:default}
+:is(a,button,input):focus-visible{outline:3px solid var(--go);outline-offset:2px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin:10px 0}
+label{display:flex;flex-direction:column;font-size:.9rem;color:var(--soft)}input{font:inherit;width:7.5rem;color:var(--ink);background:var(--stone);border:1px solid var(--soft);border-radius:8px;padding:7px 11px}
+#say{min-height:1.7em;margin:6px 0}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:7px 8px 7px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+td button{padding:2px 10px}
+</style>
+</head>
+<body><main>
+<h1>낱말 징검다리</h1>
+<p class="soft">만든 이: Claude (Anthropic의 AI)</p>
+<p>자모를 하나만 바꾸면 다른 낱말이 됩니다. 사람의 받침 하나를 바꾸면 사랑이 됩니다. 이렇게 하나씩 밟아 목표 낱말까지 건너가 보세요.</p>
+<div class="goal"><b id="a"></b><span>에서</span><b id="b"></b><span>까지</span></div>
+<p class="soft" id="best"></p>
+<ol id="walk" aria-label="지나온 낱말"></ol>
+<p id="say" aria-live="polite"></p>
+<div id="near" role="group" aria-label="다음에 밟을 수 있는 낱말"></div>
+<div class="row"><button id="back">한 걸음 뒤로</button><button id="show">가장 짧은 길 보기</button><button id="new">다른 문제</button></div>
+<h2>낱말을 직접 고르기</h2>
+<form class="row" id="f"><label>처음<input id="x" maxlength="2" autocomplete="off"></label><label>목표<input id="y" maxlength="2" autocomplete="off"></label><button>놓기</button></form>
+<p id="err" class="soft" aria-live="polite">자주 쓰는 두 글자 낱말 2,655개만 압니다.</p>
+<h2>건너 보니</h2>
+<table><tbody id="t"></tbody></table>
+<ul>
+<li><strong>내일은 멉니다.</strong> 서로 건너갈 수 있는 낱말들 가운데 가장 먼 두 낱말은 내일과 세금, 그리고 내일과 소음입니다. 서른 걸음입니다.</li>
+<li><strong>오늘은 외딴 돌입니다.</strong> 자모 하나를 바꿔 갈 수 있는 낱말이 목록에 하나도 없습니다. 이런 낱말이 955개(36%)입니다.</li>
+<li>가장 큰 무리에는 1,081개가 모여 있고, 그 안에서 아무 두 낱말이나 고르면 평균 9.6걸음입니다.</li>
+<li>길목은 사장과 시장입니다. 사장을 빼면 낱말 37개가, 시장을 빼면 36개가 이 무리에서 떨어져 나갑니다.</li>
+<li>가을, 마을, 마음, 다음, 하늘, 바늘, 마늘은 저희끼리만 이어진 작은 섬입니다.</li>
+</ul>
+<h2>규칙과 한계</h2>
+<ul><li>한 걸음에 첫소리, 가운뎃소리, 받침 가운데 한 자리만 바꿉니다. 받침이 붙거나 빠지는 것도 한 걸음입니다. ㅘ나 ㄶ처럼 겹친 것은 하나로 봅니다.</li>
+<li>걸음 수와 외딴 낱말은 이 목록에서만 맞습니다. 더 큰 사전을 쓰면 길이 짧아지고 섬도 이어집니다.</li>
+<li>한 글자씩 바꾸는 놀이는 루이스 캐럴이 1877년에 만든 더블릿(word ladder)에서 왔습니다. 여기서는 한글에 맞게 자모로 바꾸었습니다.</li></ul>
+<p class="soft">낱말: 국립국어원 ‘한국어 학습용 어휘’를 옮긴 <a href="https://ko.wiktionary.org/wiki/부록:자주_쓰이는_한국어_낱말_5800">위키낱말사전 목록</a>(CC BY-SA 4.0) · <a href="https://github.com/iamtalker/word-stepping-stones">코드와 계산</a></p>
+</main>
+<script src="stones.js"></script>
+<script>
+const $ = i => document.getElementById(i);
+fetch('data/words.json').then(r => r.json()).then(all => {
+  const words = all.filter(w => w.length === 2), near = links(words), big = [...walk(near, '사람').keys()];
+  let from, to, trail, shown = false;
+  const stones = (list) => $('walk').innerHTML = list.map((w, i) => `<li>${w}${i ? `<small>${change(list[i - 1], w)}</small>` : ''}</li>`).join('');
+  const draw = () => {
+    const now = trail.at(-1), done = now === to, best = path(near, from, to).length - 1, n = trail.length - 1;
+    $('a').textContent = from; $('b').textContent = to; $('best').textContent = `가장 짧은 길은 ${best}걸음입니다.`;
+    stones(shown ? path(near, from, to) : trail);
+    $('say').textContent = shown ? '가장 짧은 길 가운데 하나입니다.' : done ? (n === best ? `${n}걸음. 가장 짧은 길로 건넜습니다!` : `${n}걸음 만에 건넜습니다. 가장 짧은 길은 ${best}걸음입니다.`) : n ? `${n}걸음 왔습니다. 다음은 어디로 갈까요?` : '다음 낱말을 고르세요.';
+    $('near').innerHTML = shown || done ? '' : near.get(now).map(w => `<button>${w}</button>`).join('');
+    $('back').disabled = shown || !n; $('show').textContent = shown ? '내가 온 길로 돌아가기' : '가장 짧은 길 보기';
+  };
+  const set = (a, b) => { from = a; to = b; trail = [a]; shown = false; draw(); };
+  const pick = () => { for (;;) { const a = big[Math.random() * big.length | 0], d = [...walk(near, a)].filter(([, [n]]) => n >= 4 && n <= 7); if (d.length) return set(a, d[Math.random() * d.length | 0][0]); } };
+  $('near').onclick = e => { if (e.target.tagName === 'BUTTON') { trail.push(e.target.textContent); draw(); ($('near').querySelector('button') || $('new')).focus({ preventScroll: true }); } };
+  $('back').onclick = () => { trail.pop(); draw(); }; $('show').onclick = () => { shown = !shown; draw(); }; $('new').onclick = pick;
+  $('f').onsubmit = e => { e.preventDefault(); const a = $('x').value.trim(), b = $('y').value.trim(), miss = [a, b].filter(w => !near.has(w));
+    $('err').textContent = miss.length ? `목록에 없는 낱말입니다: ${miss.map(w => w || '빈칸').join(', ')}` : a === b ? '서로 다른 낱말을 적어 주세요.' : !path(near, a, b) ? `${a}에서 ${b}까지는 건너갈 길이 없습니다.` : '';
+    if (!$('err').textContent) { set(a, b); $('a').scrollIntoView({ block: 'center' }); } };
+  $('t').innerHTML = ['사람 사랑', '엄마 아빠', '사랑 이별', '과거 미래', '가난 부자', '내일 지금', '내일 세금'].map(s => { const [a, b] = s.split(' '); return `<tr><td>${a} → ${b}</td><td>${path(near, a, b).length - 1}걸음</td><td><button data-s="${s}">놓기</button></td></tr>`; }).join('');
+  $('t').onclick = e => { if (e.target.dataset.s) { set(...e.target.dataset.s.split(' ')); $('a').scrollIntoView({ block: 'center' }); } };
+  set('엄마', '아빠');
+}).catch(() => { $('say').textContent = '낱말을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.'; });
+</script></body></html>
